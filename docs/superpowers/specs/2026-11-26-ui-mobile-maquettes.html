@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beevarium mobile, maquettes</title>
+<style>
+:root{
+  --paper:#f6f3ec; --card:#ffffff; --ink:#2f302d; --muted:#76776f; --line:#e7e3d9;
+  --sage:#78917f; --sage-d:#425348; --sage-p:#dfe8dc; --miel:#d6a336; --miel-p:#f6ead0;
+  --alert:#b85b38; --alert-p:#f4e0d7;
+  --glass:rgba(255,255,255,.58); --glass-b:rgba(255,255,255,.75); --shadow:0 10px 30px rgba(40,40,30,.14);
+}
+.dark{
+  --paper:#121311; --card:#22241f; --ink:#f1efe8; --muted:#a3a49b; --line:#33352f;
+  --sage:#93ad99; --sage-d:#c9dccd; --sage-p:#2c3a30; --miel-p:#3a3120; --alert-p:#3d2820;
+  --glass:rgba(40,42,37,.55); --glass-b:rgba(255,255,255,.12); --shadow:0 10px 30px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;background:#e9e6de;color:#2f302d;padding:28px 24px 60px}
+body.dark-page{background:#0a0a09;color:#eee}
+header.page{max-width:1500px;margin:0 auto 22px;display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
+header.page h1{font-size:26px;letter-spacing:-.02em}
+header.page p{color:#6c6c64;max-width:760px;line-height:1.45;margin-top:6px}
+.dark-page header.page p{color:#aaa}
+.toggle{border:1px solid #bdb8aa;background:#fff;border-radius:99px;padding:10px 18px;font-size:15px;cursor:pointer}
+.row{display:flex;gap:34px;overflow-x:auto;padding:6px 4px 20px;max-width:1500px;margin:0 auto}
+.col{flex:0 0 auto;width:375px}
+.col h2{font-size:15px;margin:0 0 4px}
+.col .why{font-size:13px;color:#6c6c64;line-height:1.4;min-height:54px;margin-bottom:10px}
+.dark-page .col .why{color:#aaa}
+
+/* Phone */
+.phone{width:375px;height:780px;border-radius:48px;background:var(--paper);color:var(--ink);position:relative;overflow:hidden;
+  box-shadow:0 0 0 10px #1b1b1a,0 30px 60px rgba(0,0,0,.25)}
+.status{position:absolute;top:0;left:0;right:0;height:48px;display:flex;justify-content:space-between;align-items:center;padding:6px 30px 0;font-weight:600;font-size:15px;z-index:30}
+.island{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:118px;height:34px;border-radius:20px;background:#000;z-index:31}
+.scroll{position:absolute;inset:0;overflow-y:auto;padding:58px 18px 190px;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+
+.bigtitle{display:flex;justify-content:space-between;align-items:center;margin:6px 0 2px}
+.bigtitle h3{font-size:34px;font-weight:800;letter-spacing:-.03em}
+.date{color:var(--muted);font-size:15px;margin-bottom:18px}
+.avatar{width:42px;height:42px;border-radius:50%;background:var(--sage-d);color:var(--paper);display:grid;place-items:center;font-weight:700;font-size:15px}
+.dark .avatar{background:var(--sage);color:#121311}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:24px 2px 10px}
+.sec h4{font-size:21px;font-weight:750;letter-spacing:-.02em}
+.sec a{font-size:15px;color:var(--sage);text-decoration:none;font-weight:600}
+
+.carousel{display:flex;gap:12px;overflow-x:auto;margin:0 -18px;padding:0 18px 4px;scrollbar-width:none}
+.carousel::-webkit-scrollbar{display:none}
+.kpi{flex:0 0 150px;background:var(--card);border-radius:24px;padding:16px;border:1px solid var(--line)}
+.kpi .ic{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;margin-bottom:12px;font-size:18px}
+.kpi .l{font-size:15px;font-weight:600}
+.kpi .v{font-size:15px;color:var(--muted);margin-top:2px}
+
+.card{background:var(--card);border-radius:24px;padding:16px 18px;margin-bottom:12px}
+.card .top{display:flex;justify-content:space-between;align-items:center;font-weight:650;font-size:16px}
+.card .top small{font-weight:500;color:var(--muted);font-size:14px}
+.big{font-size:34px;font-weight:800;letter-spacing:-.03em;margin-top:6px}
+.big span{font-size:17px;font-weight:700}
+.sub{color:var(--muted);font-size:14px;margin-top:2px}
+.chev{color:var(--muted);font-size:18px;margin-left:6px}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:4px 10px;font-size:13px;font-weight:650}
+.p-alert{background:var(--alert-p);color:var(--alert)}
+.p-miel{background:var(--miel-p);color:#9a7316}
+.dark .p-miel{color:var(--miel)}
+.p-ok{background:var(--sage-p);color:var(--sage-d)}
+
+.watch{display:flex;gap:14px;align-items:center}
+.watch .dot{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:20px;flex:0 0 auto}
+.watch .t{flex:1}
+.watch .t b{display:block;font-size:16px}
+.watch .t span{font-size:14px;color:var(--muted)}
+
+.apiary{flex:0 0 200px;height:150px;border-radius:24px;padding:16px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;
+  background:linear-gradient(150deg,#8fa892,#4d6352)}
+.apiary.b{background:linear-gradient(150deg,#e0b65a,#a8781c)}
+.apiary.c{background:linear-gradient(150deg,#9aa38a,#5d6650)}
+.apiary b{font-size:18px}
+.apiary span{font-size:13px;opacity:.9}
+
+/* Glass */
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);
+  border:1px solid var(--glass-b);box-shadow:var(--shadow)}
+.dock{position:absolute;left:14px;right:14px;bottom:26px;z-index:20;display:flex;flex-direction:column;gap:10px}
+.mini{border-radius:99px;height:58px;display:flex;align-items:center;gap:12px;padding:0 8px 0 10px}
+.mini .hv{width:40px;height:40px;border-radius:50%;background:var(--miel);display:grid;place-items:center;color:#fff;font-size:18px}
+.mini .t{flex:1;line-height:1.2}
+.mini .t b{font-size:15px;display:block}
+.mini .t span{font-size:13px;color:var(--muted)}
+.mini .go{height:42px;padding:0 16px;border-radius:99px;background:var(--sage-d);color:var(--paper);font-weight:650;font-size:14px;display:grid;place-items:center}
+.dark .mini .go{background:var(--sage);color:#111}
+.barrow{display:flex;gap:10px;align-items:center}
+.tabbar{flex:1;border-radius:99px;height:66px;display:flex;align-items:center;justify-content:space-around;padding:0 6px}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;color:var(--ink);padding:6px 10px;border-radius:99px;min-width:62px}
+.tab svg{width:24px;height:24px}
+.tab.on{color:var(--sage-d);background:rgba(120,145,127,.18)}
+.dark .tab.on{color:var(--sage)}
+.fab{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto}
+.fab.solid{background:var(--miel);color:#fff;border:none;box-shadow:0 8px 20px rgba(214,163,54,.45)}
+.fab svg{width:28px;height:28px}
+.tab.center .plus{width:52px;height:52px;border-radius:50%;background:var(--miel);color:#fff;display:grid;place-items:center;margin-top:-4px;box-shadow:0 6px 16px rgba(214,163,54,.45)}
+
+/* Detail (Withings-like) */
+.navtop{display:flex;justify-content:space-between;align-items:center;margin:4px 0 14px}
+.circ{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:20px;background:var(--card)}
+.caps{font-size:14px;font-weight:750;letter-spacing:.16em;text-transform:uppercase;text-align:center}
+.caps small{display:block;letter-spacing:0;text-transform:none;font-weight:500;color:var(--muted);font-size:13px;margin-top:2px}
+.seg{display:flex;justify-content:center;gap:6px;margin-bottom:16px}
+.seg span{padding:8px 16px;border-radius:99px;font-weight:600;font-size:16px}
+.seg .on{background:var(--sage-p);color:var(--sage-d)}
+.dark .seg .on{color:var(--sage-d)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mini-card{background:var(--card);border-radius:22px;padding:14px 14px 16px;position:relative}
+.mini-card .l{font-size:14px;color:var(--muted)}
+.mini-card .v{font-size:20px;font-weight:750;margin-top:3px}
+.mini-card .ck{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:800}
+.ck.ok{background:#3f7d48}.ck.warn{background:var(--alert)}
+.chart{height:90px;margin-top:10px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ask{position:absolute;left:30px;right:30px;bottom:116px;z-index:21;border-radius:99px;height:54px;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:650;font-size:16px}
+.ask .hv{width:30px;height:30px;border-radius:50%;background:var(--miel);color:#fff;display:grid;place-items:center;font-size:15px}
+
+/* Visit wizard */
+.vhead{display:flex;justify-content:space-between;align-items:center;margin:4px 0 12px}
+.save{height:40px;padding:0 16px;border-radius:99px;background:var(--sage-d);color:var(--paper);font-weight:700;font-size:15px;display:grid;place-items:center}
+.dark .save{background:var(--sage);color:#111}
+.steps{display:flex;gap:6px;margin:0 0 6px}
+.steps i{flex:1;height:5px;border-radius:5px;background:var(--line)}
+.steps i.on{background:var(--sage)}
+.steplbl{font-size:13px;color:var(--muted);margin-bottom:14px}
+.vtitle{font-size:30px;font-weight:800;letter-spacing:-.03em;margin-bottom:4px}
+.prefill{font-size:13px;color:var(--muted);margin-bottom:16px}
+.q{margin-bottom:16px}
+.q .ql{font-size:16px;font-weight:650;margin-bottom:8px;display:flex;justify-content:space-between}
+.q .ql small{font-weight:500;color:var(--muted);font-size:13px}
+.choices{display:flex;gap:8px}
+.choices span{flex:1;height:58px;border-radius:18px;background:var(--card);border:2px solid var(--line);display:grid;place-items:center;font-size:17px;font-weight:650}
+.choices span.on{background:var(--sage-p);border-color:var(--sage);color:var(--sage-d)}
+.choices span.warn{background:var(--alert-p);border-color:var(--alert);color:var(--alert)}
+.stepper{display:flex;align-items:center;justify-content:space-between;background:var(--card);border-radius:20px;padding:10px;border:2px solid var(--line)}
+.stepper b{font-size:30px;font-weight:800}
+.stepper b small{font-size:15px;color:var(--muted);font-weight:600}
+.stepper .btn{width:58px;height:58px;border-radius:16px;background:var(--sage-p);color:var(--sage-d);display:grid;place-items:center;font-size:30px;font-weight:500}
+.vfoot{position:absolute;left:14px;right:14px;bottom:26px;z-index:20;display:flex;gap:10px;align-items:center}
+.mic{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto}
+.mic svg{width:26px;height:26px}
+.next{flex:1;height:66px;border-radius:99px;background:var(--sage-d);color:var(--paper);font-weight:750;font-size:18px;display:grid;place-items:center}
+.dark .next{background:var(--sage);color:#111}
+
+.done{text-align:center;padding-top:70px}
+.done .okc{width:96px;height:96px;border-radius:50%;margin:0 auto 18px;background:var(--sage-p);display:grid;place-items:center;font-size:44px;color:var(--sage-d)}
+.done h3{font-size:28px;font-weight:800;letter-spacing:-.02em}
+.done p{color:var(--muted);margin:6px 0 24px}
+.recap{text-align:left}
+.nextbig{position:absolute;left:14px;right:14px;bottom:26px;z-index:20;display:flex;flex-direction:column;gap:10px}
+.nextbig .next{height:72px;font-size:19px}
+.nextbig .alt{height:54px;border-radius:99px;display:grid;place-items:center;font-weight:650;font-size:16px}
+
+/* Options */
+.opts{max-width:1500px;margin:26px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.opt{background:#fff;border-radius:22px;padding:18px;border:2px solid transparent;cursor:pointer;color:#2f302d}
+.opt.selected{border-color:#78917f}
+.opt h3{font-size:16px;margin-bottom:6px}
+.opt p{font-size:14px;color:#6c6c64;line-height:1.4;margin-bottom:12px}
+.opt .demo{background:#f6f3ec;border-radius:20px;padding:18px 10px;position:relative;overflow:hidden}
+.opt .demo::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,#dfe8dc 0 14px,#f6f3ec 14px 28px);opacity:.8}
+.opt .demo > *{position:relative}
+</style>
+</head>
+<body>
+<header class="page">
+  <div>
+    <h1>Beevarium mobile : maquettes v1</h1>
+    <p>Quatre écrans pour un apiculteur debout devant la ruche ouverte, avec des gants. Inspirés de Withings (cartes, gros chiffres, fond papier) et d’Apple Music (grand titre, mini-lecteur, barre en verre). Faites défiler chaque téléphone : le contenu passe sous la barre en verre.</p>
+  </div>
+  <button class="toggle" onclick="document.querySelectorAll('.phone').forEach(p=>p.classList.toggle('dark'));document.body.classList.toggle('dark-page')">Basculer clair / sombre</button>
+</header>
+
+<div class="row">
+
+<!-- 1. ACCUEIL -->
+<div class="col">
+  <h2>1. Accueil</h2>
+  <div class="why">Ce qui demande une action en premier, puis les ruchers. La barre « visite en cours » reprend l’idée du mini-lecteur d’Apple Music.</div>
+  <div class="phone">
+    <div class="island"></div>
+    <div class="status"><span>9:41</span><span>●●● 87%</span></div>
+    <div class="scroll">
+      <div class="bigtitle"><h3>Aujourd’hui</h3><div class="avatar">PL</div></div>
+      <div class="date">Jeudi 26 novembre</div>
+      <div class="carousel">
+        <div class="kpi"><div class="ic" style="background:var(--sage-p)">🐝</div><div class="l">Colonies</div><div class="v">24 en vie</div></div>
+        <div class="kpi"><div class="ic" style="background:var(--alert-p)">!</div><div class="l">À surveiller</div><div class="v" style="color:var(--alert)">3 ruches</div></div>
+        <div class="kpi"><div class="ic" style="background:var(--miel-p)">🍯</div><div class="l">Miel 2026</div><div class="v">84 kg</div></div>
+      </div>
+
+      <div class="sec"><h4>À surveiller</h4><a>Tout voir</a></div>
+      <div class="card watch"><div class="dot" style="background:var(--alert-p);color:var(--alert)">7</div><div class="t"><b>Ruche 7 · Les Chênes</b><span>Réserves critiques</span></div><span class="chev">›</span></div>
+      <div class="card watch"><div class="dot" style="background:var(--miel-p);color:#9a7316">12</div><div class="t"><b>Ruche 12 · La Prairie</b><span>Reine non vue, 2 visites</span></div><span class="chev">›</span></div>
+      <div class="card watch"><div class="dot" style="background:var(--sage-p);color:var(--sage-d)">3</div><div class="t"><b>Ruche 3 · Le Verger</b><span>Pas visitée depuis 31 jours</span></div><span class="chev">›</span></div>
+
+      <div class="sec"><h4>Mes ruchers</h4><a>Tout voir</a></div>
+      <div class="carousel">
+        <div class="apiary"><b>Les Chênes</b><span>12 ruches · visité hier</span></div>
+        <div class="apiary b"><b>La Prairie</b><span>8 ruches · il y a 9 j</span></div>
+        <div class="apiary c"><b>Le Verger</b><span>4 ruches · il y a 31 j</span></div>
+      </div>
+
+      <div class="sec"><h4>Saison</h4></div>
+      <div class="card">
+        <div class="top">🍯 Récoltes 2026 <small>12 sept. ›</small></div>
+        <div class="big">84 <span>kg</span></div>
+        <div class="sub">+18 % par rapport à 2025</div>
+        <svg class="chart" viewBox="0 0 300 90" preserveAspectRatio="none"><g fill="#d6a336"><rect x="10" y="60" width="22" height="30" rx="5"/><rect x="50" y="40" width="22" height="50" rx="5"/><rect x="90" y="20" width="22" height="70" rx="5"/><rect x="130" y="34" width="22" height="56" rx="5"/><rect x="170" y="70" width="22" height="20" rx="5" opacity=".5"/></g></svg>
+      </div>
+    </div>
+    <div class="dock">
+      <div class="mini glass"><div class="hv">▶</div><div class="t"><b>Visite Les Chênes</b><span>4 ruches sur 12 · ruche 5 ensuite</span></div><div class="go">Reprendre</div></div>
+      <div class="barrow">
+        <div class="tabbar glass">
+          <div class="tab on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 3 10v10a1 1 0 0 0 1 1h5v-6h6v6h5a1 1 0 0 0 1-1V10z"/></svg>Accueil</div>
+          <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.8 19.8 7.4v9.2L12 21.2 4.2 16.6V7.4z"/></svg>Ruchers</div>
+          <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h6"/></svg>Journal</div>
+          <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5h6v3"/></svg>Atelier</div>
+        </div>
+        <div class="fab solid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 2. FICHE RUCHE -->
+<div class="col">
+  <h2>2. Fiche d’une ruche</h2>
+  <div class="why">À la Withings : l’état de la ruche en un coup d’œil, avec les gros chiffres et une pastille par point. Une pastille rouge montre ce qui cloche.</div>
+  <div class="phone">
+    <div class="island"></div>
+    <div class="status"><span>9:41</span><span>●●● 87%</span></div>
+    <div class="scroll">
+      <div class="navtop"><div class="circ">‹</div><div class="caps">Ruche 7<small>Les Chênes · Dadant 10</small></div><div class="circ">···</div></div>
+      <div class="seg"><span class="on">Résumé</span><span>Visites</span><span>Reine</span></div>
+      <div class="card">
+        <div class="top">Dernière visite <small>14 nov. ›</small></div>
+        <div class="big">il y a 12 <span>jours</span></div>
+        <div class="tags"><span class="pill p-alert">Réserves critiques</span><span class="pill p-ok">Calme</span></div>
+      </div>
+      <div class="grid2">
+        <div class="mini-card"><div class="l">Couvain ›</div><div class="v">Normal</div><div class="ck ok">✓</div></div>
+        <div class="mini-card"><div class="l">Réserves ›</div><div class="v">Critique</div><div class="ck warn">!</div></div>
+        <div class="mini-card"><div class="l">Reine ›</div><div class="v">Vue · 2025</div><div class="ck ok">✓</div></div>
+        <div class="mini-card"><div class="l">Ponte ›</div><div class="v">Oui</div><div class="ck ok">✓</div></div>
+        <div class="mini-card"><div class="l">Cadres ›</div><div class="v">6 / 10</div></div>
+        <div class="mini-card"><div class="l">Hausses ›</div><div class="v">2</div></div>
+      </div>
+      <div class="sec"><h4>Cadres de couvain</h4></div>
+      <div class="card">
+        <div class="sub">Saison 2026</div>
+        <svg class="chart" viewBox="0 0 300 90" preserveAspectRatio="none"><path d="M0 80 L40 66 L80 44 L120 22 L160 14 L200 24 L240 40 L280 58 L300 62" fill="none" stroke="#78917f" stroke-width="3"/><g fill="#78917f"><circle cx="40" cy="66" r="4"/><circle cx="80" cy="44" r="4"/><circle cx="120" cy="22" r="4"/><circle cx="160" cy="14" r="4"/><circle cx="200" cy="24" r="4"/><circle cx="240" cy="40" r="4"/><circle cx="280" cy="58" r="4"/></g></svg>
+      </div>
+      <div class="sec"><h4>Matériel</h4></div>
+      <div class="card"><div class="top">Corps, grille, nourrisseur <small>›</small></div><div class="sub">Nourrisseur posé le 14 nov.</div></div>
+    </div>
+    <div class="ask glass"><span class="hv">+</span>Visiter la ruche 7</div>
+    <div class="dock">
+      <div class="barrow">
+        <div class="tabbar glass">
+          <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 3 10v10a1 1 0 0 0 1 1h5v-6h6v6h5a1 1 0 0 0 1-1V10z"/></svg>Accueil</div>
+          <div class="tab on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8 19.8 7.4v9.2L12 21.2 4.2 16.6V7.4z"/></svg>Ruchers</div>
+          <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h6"/></svg>Journal</div>
+          <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5h6v3"/></svg>Atelier</div>
+        </div>
+        <div class="fab solid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 3. VISITE ETAPE 1 -->
+<div class="col">
+  <h2>3. Visite, étape 1 sur 4 : Colonie</h2>
+  <div class="why">Tout tient sur un écran, sans défilement : de gros boutons au pouce et pas de liste déroulante. La visite précédente pré-remplit l’écran, on ne touche que ce qui change.</div>
+  <div class="phone">
+    <div class="island"></div>
+    <div class="status"><span>9:41</span><span>●●● 87%</span></div>
+    <div class="scroll" style="padding-bottom:110px">
+      <div class="vhead"><div class="circ">✕</div><div class="caps">Ruche 7<small>Les Chênes · 5 sur 12</small></div><div class="save">Enregistrer</div></div>
+      <div class="steps"><i class="on"></i><i></i><i></i><i></i></div>
+      <div class="steplbl">Colonie · Cadres · Matériel · Notes</div>
+      <div class="vtitle">Colonie</div>
+      <div class="prefill">Pré-rempli d’après la visite du 14 nov.</div>
+      <div class="q"><div class="ql">Reine vue</div><div class="choices"><span class="on">Oui</span><span>Non</span></div></div>
+      <div class="q"><div class="ql">Ponte</div><div class="choices"><span class="on">Oui</span><span>Non</span></div></div>
+      <div class="q"><div class="ql">Couvain</div><div class="choices"><span>Faible</span><span class="on">Normal</span><span>Excellent</span></div></div>
+      <div class="q"><div class="ql">Réserves <small>14 nov. : critique</small></div><div class="choices"><span class="warn">Critique</span><span>Correct</span><span>Abondant</span></div></div>
+    </div>
+    <div class="vfoot">
+      <div class="mic glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
+      <div class="next">Suivant : Cadres →</div>
+    </div>
+  </div>
+</div>
+
+<!-- 4. VISITE ETAPE 2 -->
+<div class="col">
+  <h2>4. Visite, étape 2 sur 4 : Cadres</h2>
+  <div class="why">Des boutons + et − à la place du clavier numérique. On peut balayer d’une étape à l’autre, et « Enregistrer » reste visible à chaque étape.</div>
+  <div class="phone">
+    <div class="island"></div>
+    <div class="status"><span>9:41</span><span>●●● 87%</span></div>
+    <div class="scroll" style="padding-bottom:110px">
+      <div class="vhead"><div class="circ">‹</div><div class="caps">Ruche 7<small>Les Chênes · 5 sur 12</small></div><div class="save">Enregistrer</div></div>
+      <div class="steps"><i class="on"></i><i class="on"></i><i></i><i></i></div>
+      <div class="steplbl">Colonie · Cadres · Matériel · Notes</div>
+      <div class="vtitle">Cadres</div>
+      <div class="prefill">Le 14 nov. : 6 cadres de couvain sur 10.</div>
+      <div class="q"><div class="ql">Cadres de couvain</div><div class="stepper"><div class="btn">−</div><b>6</b><div class="btn">+</div></div></div>
+      <div class="q"><div class="ql">Cadres au total</div><div class="stepper"><div class="btn">−</div><b>10</b><div class="btn">+</div></div></div>
+      <div class="q"><div class="ql">Mouvement de cadres</div><div class="choices"><span class="on">Aucun</span><span>Ajout</span><span>Retrait</span></div></div>
+    </div>
+    <div class="vfoot">
+      <div class="mic glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
+      <div class="next">Suivant : Matériel →</div>
+    </div>
+  </div>
+</div>
+
+<!-- 5. FIN -->
+<div class="col">
+  <h2>5. Visite enregistrée</h2>
+  <div class="why">On enchaîne sur la ruche suivante du rucher sans revenir en arrière. Ça marche aussi hors réseau : la visite part plus tard, comme aujourd’hui.</div>
+  <div class="phone">
+    <div class="island"></div>
+    <div class="status"><span>9:41</span><span>●●● 87%</span></div>
+    <div class="scroll" style="padding-bottom:170px">
+      <div class="done">
+        <div class="okc">✓</div>
+        <h3>Ruche 7 enregistrée</h3>
+        <p>5 ruches sur 12 · Les Chênes</p>
+      </div>
+      <div class="card recap watch"><div class="dot" style="background:var(--alert-p);color:var(--alert)">!</div><div class="t"><b>Réserves critiques</b><span>Pensez à nourrir · tag « à nourrir » ajouté</span></div></div>
+      <div class="card recap watch"><div class="dot" style="background:var(--sage-p);color:var(--sage-d)">☁</div><div class="t"><b>Hors réseau</b><span>Envoi automatique au retour du réseau</span></div></div>
+    </div>
+    <div class="nextbig">
+      <div class="next">Ruche suivante : 8 →</div>
+      <div class="alt glass">Terminer le rucher</div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<div class="opts">
+  <div class="opt" data-choice="bouton-a-droite" onclick="this.parentNode.querySelectorAll('.opt').forEach(o=>o.classList.remove('selected'));this.classList.add('selected')">
+    <h3>A. Bouton « + Visiter » détaché, à droite (maquettes ci-dessus)</h3>
+    <p>C’est le modèle d’iOS 26 : la loupe d’Apple Music est à part, à droite. Le bouton se trouve sous le pouce droit et les 4 onglets respirent.</p>
+    <div class="demo"><div class="barrow"><div class="tabbar glass"><div class="tab on">Accueil</div><div class="tab">Ruchers</div><div class="tab">Journal</div><div class="tab">Atelier</div></div><div class="fab solid" style="font-size:30px;color:#fff">+</div></div></div>
+  </div>
+  <div class="opt" data-choice="bouton-au-centre" onclick="this.parentNode.querySelectorAll('.opt').forEach(o=>o.classList.remove('selected'));this.classList.add('selected')">
+    <h3>B. Bouton « + Visiter » au centre de la barre</h3>
+    <p>Plus classique (Instagram, apps de santé). Il est symétrique, mais tombe au milieu de l’écran, moins facile à atteindre d’une seule main.</p>
+    <div class="demo"><div class="tabbar glass"><div class="tab on">Accueil</div><div class="tab">Ruchers</div><div class="tab center"><div class="plus" style="font-size:28px">+</div></div><div class="tab">Journal</div><div class="tab">Atelier</div></div></div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,11 @@
+-- Identite facultative de l'apiculteur et commune du rucher (registre d'elevage, lot R-A ; idempotent).
+ALTER TABLE users ADD COLUMN IF NOT EXISTS nom_exploitation VARCHAR(150);
+ALTER TABLE users ADD COLUMN IF NOT EXISTS adresse VARCHAR(200);
+ALTER TABLE users ADD COLUMN IF NOT EXISTS code_postal VARCHAR(10);
+ALTER TABLE users ADD COLUMN IF NOT EXISTS commune VARCHAR(100);
+ALTER TABLE users ADD COLUMN IF NOT EXISTS telephone VARCHAR(30);
+ALTER TABLE users ADD COLUMN IF NOT EXISTS napi VARCHAR(30);
+ALTER TABLE users ADD COLUMN IF NOT EXISTS siret VARCHAR(14);
+
+ALTER TABLE ruchers ADD COLUMN IF NOT EXISTS commune VARCHAR(100);
+ALTER TABLE ruchers ADD COLUMN IF NOT EXISTS code_postal VARCHAR(10);
