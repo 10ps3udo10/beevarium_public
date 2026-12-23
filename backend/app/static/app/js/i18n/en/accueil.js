@@ -1,0 +1,25 @@
+// Traductions anglaises : accueil (convention : voir commun.js).
+// Les motifs de « A surveiller » viennent du serveur (surveillance.py) et restent en francais.
+export default {
+  "Aujourd'hui": "Today",
+  "Colonies": "Colonies",
+  "A surveiller": "Needs attention",
+  "Miel de l'annee": "Honey this year",
+  "Mes ruchers": "My apiaries",
+  "Saison": "Season",
+  "Tout voir": "See all",
+  "Voir les statistiques": "View statistics",
+  "Aucune ruche a surveiller.": "No hives need attention.",
+  "Aucune recolte cette annee.": "No harvests this year.",
+  "Detail par rucher indisponible.": "Apiary breakdown unavailable.",
+  "Creez votre premier rucher": "Create your first apiary",
+  "Ajoutez vos ruches pour suivre visites et recoltes.": "Add your hives to track visits and harvests.",
+  "Prochaine etape : visitez une ruche": "Next step: visit a hive",
+  "Choisissez un rucher puis une ruche pour noter votre premiere visite.": "Pick an apiary, then a hive, to log your first visit.",
+  "Total : {valeur}": "Total: {valeur}",
+  "A l'atelier : {valeur}": "In the workshop: {valeur}",
+  "{n}/{total} ruches visitees": "{n}/{total} hives visited",
+  "Nombre de ruches placees en rucher. Les ruches a l'atelier et les ruches archivees ne comptent pas.": "Number of hives placed in an apiary. Hives in the workshop and archived hives are not counted.",
+  "Ruche en rucher (colonie morte exclue) qui a au moins un motif : reine de 2 ans ou plus, derniere note de 2/5 ou moins, pas de ponte ou reine non vue a la derniere visite, couvain sous 30 % des cadres (avril a septembre), pas de visite depuis plus de 21 jours (avril a septembre) ou 60 jours (hors saison) par defaut (reglables), tag orpheline, controle des cellules royales 7 jours apres une visite qui en signale.": "Hive in an apiary (dead colony excluded) with at least one reason: queen 2 years or older, last rating 2/5 or lower, no eggs or queen not seen at the last visit, brood on under 30% of frames (April to September), no visit for over 21 days (April to September) or 60 days (off-season) by default (adjustable), queenless tag, queen cell check 7 days after a visit that reports queen cells.",
+  "Poids de miel des recoltes enregistrees depuis le 1er janvier de l'annee en cours.": "Honey weight from harvests recorded since January 1 of the current year.",
+};

@@ -1,0 +1,9 @@
+[Unit]
+Description=Beevarium - notifications e-mail (declaration, cellules royales, resume, fin de traitement)
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/app
+# app-dev : a blanc (journalise sans envoyer) ; le tiret ignore son echec (stack absente).
+ExecStart=-/bin/bash scripts/linux/run_notifications.sh %h/app-dev/.env.target --a-blanc
+ExecStart=/bin/bash scripts/linux/run_notifications.sh .env.target

@@ -1,0 +1,5 @@
+# Images acceptees en entier par scripts/linux/scan_images.sh (scan quotidien).
+# Une image par ligne, suivie d'un commentaire : raison, date, "revoir AAAA-MM-JJ".
+# Passe la date de reexamen, l'image est de nouveau scannee et signalee.
+# Jamais l'image de l'API : ses failles s'acceptent une par une dans security-ignore.txt.
+louislam/uptime-kuma:1  # v1 sans correctif (v2 pire : chromium), lie a 127.0.0.1, tunnel SSH seul ; garde pour la mesure de disponibilite (docs/18), remplacement par le watchdog possible ; 2026-12-22, revoir 2027-03-22

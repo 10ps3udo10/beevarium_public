@@ -1,0 +1,9 @@
+[Unit]
+Description=Beevarium - declenche les notifications e-mail chaque jour a 06h00 (Paris)
+
+[Timer]
+OnCalendar=*-*-* 06:00:00 Europe/Paris
+Persistent=true
+
+[Install]
+WantedBy=timers.target

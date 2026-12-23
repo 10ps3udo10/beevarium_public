@@ -1,0 +1,47 @@
+# Vulnerabilites acceptees par scripts/linux/security_audit.sh (pip-audit et Trivy).
+# Un identifiant par ligne (CVE-..., GHSA-..., PYSEC-...), suivi d'un commentaire :
+# raison, date et date de reexamen. Exemple :
+# CVE-2026-00000  # non exploitable ici (fonction non utilisee), 2026-10-21, revoir 2026-11-21
+
+# postgres:16-alpine (digest sha256:e7642ac3, dernier publie au 2026-12-23) : Go stdlib 1.24.6 du binaire
+# gosu (changement d'utilisateur au demarrage, sans reseau) et busybox (shell, sans entree externe).
+# Base liee a 127.0.0.1, jamais exposee. Correctif = nouvelle image amont. 2026-12-23, revoir 2027-01-23.
+CVE-2026-124747 exp:2027-01-23  # postgres busybox, voir ci-dessus
+CVE-2025-68121 exp:2027-01-23  # postgres gosu Go stdlib
+CVE-2025-61726 exp:2027-01-23  # postgres gosu Go stdlib
+CVE-2025-61729 exp:2027-01-23  # postgres gosu Go stdlib
+CVE-2026-111943 exp:2027-01-23  # postgres gosu Go stdlib
+CVE-2026-25679 exp:2027-01-23  # postgres gosu Go stdlib
+CVE-2026-27145 exp:2027-01-23  # postgres gosu Go stdlib
+CVE-2026-32280 exp:2027-01-23  # postgres gosu Go stdlib
+CVE-2026-32281 exp:2027-01-23  # postgres gosu Go stdlib
+CVE-2026-32283 exp:2027-01-23  # postgres gosu Go stdlib
+CVE-2026-33811 exp:2027-01-23  # postgres gosu Go stdlib
+CVE-2026-33814 exp:2027-01-23  # postgres gosu Go stdlib
+CVE-2026-33818 exp:2027-01-23  # postgres gosu Go stdlib
+CVE-2026-39820 exp:2027-01-23  # postgres gosu Go stdlib
+CVE-2026-39821 exp:2027-01-23  # postgres gosu Go stdlib
+CVE-2026-39822 exp:2027-01-23  # postgres gosu Go stdlib
+CVE-2026-39836 exp:2027-01-23  # postgres gosu Go stdlib
+CVE-2026-42499 exp:2027-01-23  # postgres gosu Go stdlib
+CVE-2026-42504 exp:2027-01-23  # postgres gosu Go stdlib
+CVE-2026-56853 exp:2027-01-23  # postgres gosu Go stdlib
+CVE-2026-56858 exp:2027-01-23  # postgres gosu Go stdlib
+CVE-2026-56859 exp:2027-01-23  # postgres gosu Go stdlib
+CVE-2026-56860 exp:2027-01-23  # postgres gosu Go stdlib
+CVE-2026-56862 exp:2027-01-23  # postgres gosu Go stdlib
+CVE-2026-78667 exp:2027-01-23  # postgres gosu Go stdlib
+CVE-2026-78669 exp:2027-01-23  # postgres gosu Go stdlib
+CVE-2026-97031 exp:2027-01-23  # postgres gosu Go stdlib
+
+# netdata/netdata:stable (digest sha256:96e3d6db, dernier stable au 2026-12-23) : Go stdlib, x/net et
+# prometheus des plugins Go. Lie a 127.0.0.1:19999, tunnel SSH seul ; correctif seulement en nightly
+# (edge), ecarte pour la supervision. Aussi postgres (Go stdlib) pour les 97044-97053.
+# 2026-12-23, revoir 2027-01-23.
+CVE-2026-97044 exp:2027-01-23  # netdata et postgres, Go stdlib / x/net
+CVE-2026-97048 exp:2027-01-23  # netdata et postgres, Go stdlib
+CVE-2026-97049 exp:2027-01-23  # netdata et postgres, Go stdlib
+CVE-2026-97050 exp:2027-01-23  # netdata Go stdlib
+CVE-2026-97053 exp:2027-01-23  # netdata et postgres, Go stdlib
+CVE-2026-42151 exp:2027-01-23  # netdata prometheus
+CVE-2026-42154 exp:2027-01-23  # netdata prometheus

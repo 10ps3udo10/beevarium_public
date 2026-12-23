@@ -1,0 +1,38 @@
+// Traductions anglaises : atelier (convention : voir commun.js).
+export default {
+  // Stock
+  "Quantite en stock a l'atelier.": "Quantity in stock at the workshop.",
+  "Indiquez le nombre d'elements en stock (hors ruches en service). La quantite en service est calculee automatiquement.": "Enter the number of items in stock (not counting hives in use). The quantity in use is calculated automatically.",
+  "En service : {n} (calculee a partir des ruches).": "In use: {n} (calculated from the hives).",
+  "Retirer une unite": "Remove one",
+  "Ajouter une unite": "Add one",
+  "Ajuster le stock : {type}": "Adjust stock: {type}",
+  "Stock mis a jour.": "Stock updated.",
+  "Mise a jour impossible : {message}": "Couldn't update: {message}",
+  "en service": "in use",
+  "en stock": "in stock",
+  "ruches atelier": "workshop hives",
+  "total": "total",
+  "Ajuster": "Adjust",
+  "Ajouter du materiel": "Add equipment",
+  "Aucun materiel en stock ni en service.": "No equipment in stock or in use.",
+  "Cadre": "Frame",
+  // Ajout de materiel
+  "Type": "Type",
+  "Format": "Format",
+  "Quantite a ajouter": "Quantity to add",
+  "Si ce type et ce format existent deja, la quantite s'ajoute au stock.": "If this type and format already exist, the quantity is added to the stock.",
+  "Renseigne une quantite entiere positive ou nulle.": "Enter a whole quantity, zero or more.",
+  // Ruches de l'Atelier
+  "Ruches a l'atelier": "Hives in the workshop",
+  "Format non renseigne": "Format not set",
+  "Aucune ruche a l'atelier.": "No hives in the workshop.",
+  "Ajouter une ruche a l'atelier": "Add a hive to the workshop",
+  "Stock atelier (elements coches + cadres)": "Workshop stock (checked parts + frames)",
+  "Ruche a l'atelier": "Workshop hive",
+  "Cadres (0 a 100)": "Frames (0 to 100)",
+  "Elements": "Parts",
+  "Ajouter la ruche": "Add hive",
+  "le nombre de cadres doit etre un entier de 0 a 100.": "the number of frames must be a whole number from 0 to 100.",
+  "Ruche ajoutee a l'atelier.": "Hive added to the workshop.",
+};

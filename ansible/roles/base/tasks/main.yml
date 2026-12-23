@@ -1,0 +1,39 @@
+---
+# needrestart liste seulement : un redemarrage automatique du demon Docker apres
+# une mise a jour couperait la beta. Les redemarrages restent manuels. Ecrit avant
+# l'installation : needrestart s'execute des la fin de sa propre installation.
+- name: Dossier de configuration needrestart
+  ansible.builtin.file:
+    path: /etc/needrestart/conf.d
+    state: directory
+    mode: "0755"
+
+- name: needrestart en mode liste
+  ansible.builtin.copy:
+    dest: /etc/needrestart/conf.d/beevarium.conf
+    content: |
+      $nrconf{restart} = 'l';
+    mode: "0644"
+    owner: root
+    group: root
+
+- name: Installer les paquets de base
+  ansible.builtin.apt:
+    name: "{{ base_packages }}"
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Activer les mises a jour automatiques
+  ansible.builtin.copy:
+    dest: /etc/apt/apt.conf.d/20auto-upgrades
+    content: |
+      APT::Periodic::Update-Package-Lists "1";
+      APT::Periodic::Unattended-Upgrade "1";
+    mode: "0644"
+    owner: root
+    group: root
+
+- name: Fuseau horaire UTC
+  community.general.timezone:
+    name: "{{ base_timezone }}"
