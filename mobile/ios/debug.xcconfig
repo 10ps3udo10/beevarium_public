@@ -1,0 +1,4 @@
+CAPACITOR_DEBUG = true
+
+// Dictee TinyASR, seulement si scripts/linux/fetch_modele_dictee.sh ios a ete lance (ADR 0025).
+#include? "dictee/dictee.xcconfig"

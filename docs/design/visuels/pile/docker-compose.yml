@@ -1,0 +1,21 @@
+# Pile jetable pour les captures : base en memoire, port 18100, date figee au 20 juin 2026.
+# Independante de la stack locale (donnees, ports, conteneurs). Aucun secret reel.
+name: beevarium_captures
+services:
+  db:
+    image: postgres:16-alpine
+    environment: { POSTGRES_USER: api_user, POSTGRES_PASSWORD: captures, POSTGRES_DB: apiculture_db }
+    tmpfs: [/var/lib/postgresql/data]
+    volumes: ["../../../../db/init:/docker-entrypoint-initdb.d:ro"]
+    healthcheck: { test: ["CMD-SHELL", "psql -h 127.0.0.1 -U api_user -d apiculture_db -c 'SELECT 1'"], interval: 2s, retries: 40 }
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgresql+psycopg://api_user:captures@db:5432/apiculture_db
+      ENVIRONMENT: dev
+      JWT_SECRET_KEY: captures-captures-captures-captures
+      PUBLIC_BASE_URL: http://localhost:18100
+      FAKETIME: "@2026-06-20 08:30:00"
+    volumes: ["../../../../backend/app:/app/app:ro"]
+    depends_on: { db: { condition: service_healthy } }
+    ports: ["127.0.0.1:18100:8000"]

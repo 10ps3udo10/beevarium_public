@@ -1,0 +1,5 @@
+node_modules/
+# Copie du client produite par scripts/linux/build_mobile_web.sh
+www/
+# Versions exactes des dependances : npm ci en a besoin (le .gitignore racine ignore les package-lock.json).
+!package-lock.json
