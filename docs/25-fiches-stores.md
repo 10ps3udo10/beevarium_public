@@ -30,11 +30,11 @@ Recapitulatif des decomptes (calcules par script, caracteres Unicode) :
 |---|---|---|---|
 | Google Play, titre | 30 | 29 | 25 |
 | Google Play, description courte | 80 | 68 | 75 |
-| Google Play, description longue | 4000 | 1796 | 1672 |
+| Google Play, description longue | 4000 | 1810 | 1693 |
 | App Store, nom | 30 | 9 | 9 |
 | App Store, sous-titre | 30 | 26 | 23 |
 | App Store, texte promotionnel | 170 | 146 | 149 |
-| App Store, description | 4000 | 1796 | 1672 |
+| App Store, description | 4000 | 1810 | 1693 |
 | App Store, mots-cles | 100 | 96 | 93 |
 | Nouveautes 1.0 (500 sur Google Play, 4000 sur l'App Store) | 500 | 297 | 270 |
 
@@ -55,7 +55,7 @@ Beevarium : carnet de ruchers
 Ruchers, ruches, reines et visites, y compris sans réseau au rucher.
 ```
 
-**Google Play, description longue** (1796/4000 caracteres)
+**Google Play, description longue** (1810/4000 caracteres)
 
 ```text
 Beevarium est un carnet de suivi pour apiculteurs, amateurs comme professionnels. Il rassemble ruchers, ruches, reines, visites, récoltes et matériel, et il se consulte au téléphone, sur le terrain.
@@ -90,7 +90,7 @@ VOS DONNÉES
 - Export de toutes vos données et suppression du compte depuis l'application (Profil, Mes données).
 
 COMPTE ET OFFRES
-Un compte est nécessaire. L'offre gratuite donne accès à toutes les fonctionnalités jusqu'à 2 ruchers. Un compte Premium, géré en dehors de l'application, permet un nombre illimité de ruchers. L'application n'a aucun achat intégré.
+Un compte est nécessaire. L'offre gratuite comprend les fonctions de base, jusqu'à 2 ruchers, sans limite de ruches. Un compte Premium, géré en dehors de l'application, permet un nombre illimité de ruchers. L'application n'a aucun achat intégré.
 
 La saisie vocale des visites est en préparation : elle n'est pas disponible dans cette version.
 
@@ -111,7 +111,7 @@ Beevarium: Apiary Manager
 Apiaries, hives, queens and inspections, even with no signal at the apiary.
 ```
 
-**Google Play, full description** (1672/4000 caracteres)
+**Google Play, full description** (1693/4000 caracteres)
 
 ```text
 Beevarium is a record-keeping app for beekeepers, hobbyist and professional alike. It keeps your apiaries, hives, queens, inspections, harvests and equipment in one place, and it works on your phone in the field.
@@ -146,7 +146,7 @@ YOUR DATA
 - Export all your data and delete your account from within the app (Profile, My data).
 
 ACCOUNT AND PLANS
-An account is required. The free plan gives access to every feature for up to 2 apiaries. A Premium account, managed outside the app, allows unlimited apiaries. The app has no in-app purchases.
+An account is required. The free plan includes the core features for up to 2 apiaries, with no limit on hives. A Premium account, managed outside the app, allows unlimited apiaries. The app has no in-app purchases.
 
 Voice entry of inspections is in preparation: it is not available in this version.
 
@@ -179,7 +179,7 @@ Suivez vos ruchers, vos ruches et vos reines, et saisissez vos visites au rucher
 apiculture,rucher,ruche,reine,visite,miel,récolte,abeille,apiculteur,colonie,varroa,cadre,hausse
 ```
 
-Description : reprendre le texte de la section 1.1 (1796 caracteres sur 4000).
+Description : reprendre le texte de la section 1.1 (1810 caracteres sur 4000).
 
 ### 1.4 App Store, anglais (US)
 
@@ -207,7 +207,7 @@ Keep track of your apiaries, hives and queens, and log inspections in the field 
 beekeeping,apiary,hive,queen,inspection,honey,harvest,bee,beekeeper,colony,varroa,frame,super
 ```
 
-Description : reprendre le texte de la section 1.2 (1672 caracteres sur 4000).
+Description : reprendre le texte de la section 1.2 (1693 caracteres sur 4000).
 
 ### 1.5 Nouveautes de la version 1.0
 

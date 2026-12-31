@@ -7,8 +7,10 @@ visites hors ligne avec synchronisation au retour du reseau.
 
 **Beta ouverte : https://beta.beevarium.fr** (inscription libre)
 
-- **Gratuit** : toutes les fonctionnalites, jusqu'a 2 ruchers.
-- **Premium** : ruchers illimites et saisie vocale des visites (en preparation).
+- **Gratuit** : les fonctions de base, jusqu'a 2 ruchers, sans limite de ruches.
+- **Premium** (en preparation) : ruchers illimites et saisie vocale des visites.
+
+Le contenu de chaque offre n'est pas definitif et peut encore evoluer.
 
 ## Fonctionnalites
 
