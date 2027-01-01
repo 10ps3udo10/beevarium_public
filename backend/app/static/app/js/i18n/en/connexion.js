@@ -1,0 +1,28 @@
+// Traductions anglaises : connexion (convention : voir commun.js).
+// "Mot de passe", "Adresse e-mail", "Prenom", "Valider" sont dans commun.js.
+export default {
+  "Se connecter": "Sign in",
+  "Creer un compte": "Create account",
+  "Pas encore de compte ?": "New to Beevarium?",
+  "Creer mon compte": "Create my account",
+  "La beta est complete : les inscriptions sont fermees.": "The beta is full: sign-ups are closed.",
+  "J'ai deja un compte": "I already have an account",
+  "Mot de passe oublie": "Forgot password",
+  "Mot de passe (12 caracteres minimum)": "Password (12 characters minimum)",
+  "Le mot de passe doit contenir au moins 12 caracteres.": "Password must be at least 12 characters.",
+  "Afficher le mot de passe": "Show password",
+  "Voir": "Show",
+  "Masquer": "Hide",
+  "J'accepte les ": "I accept the ",
+  "conditions de la beta": "beta terms",
+  "Envoyer le lien": "Send reset link",
+  "Indiquez votre adresse e-mail.": "Enter your email address.",
+  "Envoi en cours...": "Sending...",
+  "Adresse e-mail invalide.": "Invalid email address.",
+  "Envoi impossible pour le moment. Reessayez.": "Can't send right now. Try again.",
+  "Action impossible.": "Action failed.",
+  "Verification": "Verification",
+  "Code a 6 chiffres": "6-digit code",
+  "Code de verification": "Verification code",
+  "Saisissez le code de votre application d'authentification.": "Enter the code from your authenticator app.",
+};

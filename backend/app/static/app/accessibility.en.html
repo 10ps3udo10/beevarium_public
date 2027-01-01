@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Beevarium - Accessibility</title><link rel="stylesheet" href="./styles.css"></head>
+<body><main class="legal-page"><a href="./">Back to Beevarium</a> - <a href="./accessibility.html" hreflang="fr" lang="fr">Version française</a>
+<p><em>This is a translation; the French version is the legally binding one.</em></p>
+<h1>Accessibility statement</h1>
+<p>Last updated: December 1, 2026.</p>
+<p>Beevarium is committed to making its application accessible, in line with the RGAA 4.1 framework and the WCAG 2.1 level AA criteria.</p>
+<h2>Compliance status</h2>
+<p>Beevarium is <strong>partially compliant</strong> with the WCAG 2.1 AA criteria (equivalent to RGAA 4.1). This status is based on tool-assisted technical audits carried out by the publisher; it is not a full RGAA audit by a third-party body, so no official compliance rate is published.</p>
+<h2>Audit results</h2>
+<ul>
+<li>First audit: October 28, 2026, on version 1.37.0. Fixed: insufficient contrast on buttons and status colors, fields without labels, state attribute of the navigation bar, touch targets that were too small.</li>
+<li>Second audit: December 1, 2026, on the current single interface (phone and large screens). Tool: axe-core 4.10.2 (WCAG 2.0 and 2.1 rules, levels A and AA), at 1440 px and 390 px, in light and dark themes, on sign-in, sign-up, home and its dialogs, apiaries, the hive page, the visit, the journal, the workshop, statistics, the profile, and the information pages. Fixed: six insufficient text contrasts and two screens whose main heading was missing or duplicated.</li>
+<li>Manual checks: keyboard navigation, visible focus, focus trap and Escape key in dialogs, display at 320 px, field labels, text alternatives, page language.</li>
+</ul>
+<h2>Inaccessible content and known limitations</h2>
+<ul>
+<li>No "Skip to content" link.</li>
+<li>Status and confirmation messages are placed in a region announced to assistive technologies, but how they are read out has not been verified with a screen reader.</li>
+<li>Not tested: screen readers (VoiceOver, TalkBack, NVDA), text-only zoom, data exports.</li>
+</ul>
+<h2>Technologies used</h2>
+<p>HTML, CSS, and JavaScript, without a framework. Web application, also packaged for mobile.</p>
+<h2>Test environment</h2>
+<p>Chromium browser (Playwright) on a local test instance, with axe-core. No screen reader testing was carried out.</p>
+<h2>Feedback and contact</h2>
+<p>If you have trouble accessing content or a feature, write to <a href="mailto:contact@beevarium.fr">contact@beevarium.fr</a>, stating the page concerned and your device.</p>
+<h2>Remedies</h2>
+<p>If you do not get a satisfactory answer, you can contact the Défenseur des droits (the French rights ombudsman): <a href="https://formulaire.defenseurdesdroits.fr">online form</a>, or by free mail without postage to Défenseur des droits, Libre réponse 71120, 75342 Paris CEDEX 07.</p>
+<p>See also the <a href="./legal.en.html">legal notice</a>.</p>
+</main></body>
+</html>
